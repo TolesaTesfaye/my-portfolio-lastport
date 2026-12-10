@@ -15,6 +15,42 @@ import { translations as t } from "../translations";
 import { usePortfolioData } from "../context/PortfolioDataContext";
 import { assetUrl } from "../lib/api";
 
+// Image component with error handling and lazy loading
+const OptimizedImage = ({ src, alt, className, fallbackIcon: FallbackIcon, color }) => {
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  if (error || !src) {
+    return (
+      <div className={`flex items-center justify-center bg-gradient-to-br ${color || 'from-gray-500 to-gray-600'}`}>
+        <FallbackIcon className="text-6xl text-white/90 drop-shadow-lg" />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {loading && (
+        <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${color || 'from-gray-500 to-gray-600'}`}>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+        </div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        className={className}
+        loading="lazy"
+        onLoad={() => setLoading(false)}
+        onError={() => {
+          setError(true);
+          setLoading(false);
+        }}
+        style={{ display: loading ? 'none' : 'block' }}
+      />
+    </>
+  );
+};
+
 const Certificates = ({ darkMode }) => {
   const { translate } = useLanguage();
   const { data } = usePortfolioData();
@@ -37,7 +73,6 @@ const Certificates = ({ darkMode }) => {
       issuer: "AWS",
       year: "2026",
       icon: FaCertificate,
-      image: "/AWS%20AI%20practitioner%20challenge.jpg",
       color: "from-orange-500 to-amber-600",
       description:
         "Certificate recognizing completion of the AWS AI Practitioner Challenge.",
@@ -48,7 +83,6 @@ const Certificates = ({ darkMode }) => {
       issuer: "Leadership Excellence Award",
       year: "2026",
       icon: FaAward,
-      image: "/leadership%20excelence%20award.jpg",
       color: "from-purple-500 to-pink-600",
       description:
         "Recognition for demonstrating leadership excellence and a strong commitment to achievement.",
@@ -243,18 +277,20 @@ const Certificates = ({ darkMode }) => {
                   >
                     {/* Card Header with gradient */}
                     <div
-                      className={`relative h-32 bg-gradient-to-br ${cert.color} flex items-center justify-center`}
+                      className={`relative h-32 bg-gradient-to-br ${cert.color} flex items-center justify-center overflow-hidden`}
                     >
                       {cert.image ? (
-                        <img
+                        <OptimizedImage
                           src={cert.image}
                           alt={`${cert.title} certificate`}
                           className="h-full w-full object-cover"
+                          fallbackIcon={Icon}
+                          color={cert.color}
                         />
                       ) : (
                         <Icon className="text-6xl text-white/90 drop-shadow-lg" />
                       )}
-                      <span className="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
+                      <span className="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm z-10">
                         {cert.year}
                       </span>
                     </div>
@@ -399,11 +435,15 @@ const Certificates = ({ darkMode }) => {
               }`}
             >
               {selectedCert.image ? (
-                <img
-                  src={selectedCert.image}
-                  alt={`${selectedCert.title} certificate`}
-                  className="max-h-[28rem] w-full object-contain bg-gray-100"
-                />
+                <div className="relative bg-gray-100">
+                  <OptimizedImage
+                    src={selectedCert.image}
+                    alt={`${selectedCert.title} certificate`}
+                    className="max-h-[28rem] w-full object-contain"
+                    fallbackIcon={selectedCert.icon}
+                    color={selectedCert.color}
+                  />
+                </div>
               ) : (
                 <div
                   className={`h-40 bg-gradient-to-br ${selectedCert.color} flex items-center justify-center`}
