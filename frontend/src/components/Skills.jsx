@@ -7,6 +7,13 @@ import {
   FaJs,
   FaDatabase,
   FaCode,
+  FaPython,
+  FaJava,
+  FaDocker,
+  FaAws,
+  FaGitAlt,
+  FaFigma,
+  FaBootstrap,
 } from 'react-icons/fa'
 import {
   SiMongodb,
@@ -20,10 +27,86 @@ import {
   SiPostman,
   SiGit,
   SiGithub,
+  SiPostgresql,
+  SiRedis,
+  SiGraphql,
+  SiNextdotjs,
+  SiVuedotjs,
+  SiAngular,
+  SiDjango,
+  SiFlask,
+  SiSpringboot,
+  SiKubernetes,
+  SiJenkins,
+  SiVercel,
+  SiNetlify,
+  SiHeroku,
+  SiFirebase,
+  SiSupabase,
 } from 'react-icons/si'
 import { useLanguage } from "../context/LanguageContext";
 import { translations as t } from "../translations";
 import { usePortfolioData } from "../context/PortfolioDataContext";
+
+// Icon mapping for different skills
+const getSkillIcon = (skillName) => {
+  const name = skillName.toLowerCase();
+  
+  // Frontend
+  if (name.includes('react')) return { icon: FaReact, color: 'text-blue-400' };
+  if (name.includes('html')) return { icon: FaHtml5, color: 'text-orange-400' };
+  if (name.includes('css')) return { icon: FaCss3Alt, color: 'text-blue-500' };
+  if (name.includes('javascript') || name === 'js') return { icon: FaJs, color: 'text-yellow-400' };
+  if (name.includes('typescript')) return { icon: SiTypescript, color: 'text-blue-500' };
+  if (name.includes('tailwind')) return { icon: SiTailwindcss, color: 'text-cyan-400' };
+  if (name.includes('bootstrap')) return { icon: FaBootstrap, color: 'text-purple-500' };
+  if (name.includes('next')) return { icon: SiNextdotjs, color: 'text-gray-800' };
+  if (name.includes('vue')) return { icon: SiVuedotjs, color: 'text-green-500' };
+  if (name.includes('angular')) return { icon: SiAngular, color: 'text-red-500' };
+  
+  // Backend
+  if (name.includes('node')) return { icon: FaNode, color: 'text-green-400' };
+  if (name.includes('express')) return { icon: SiExpress, color: 'text-gray-400' };
+  if (name.includes('nest')) return { icon: SiNestjs, color: 'text-red-400' };
+  if (name.includes('fastify')) return { icon: SiFastify, color: 'text-cyan-400' };
+  if (name.includes('fastapi')) return { icon: SiFastapi, color: 'text-teal-400' };
+  if (name.includes('python')) return { icon: FaPython, color: 'text-blue-400' };
+  if (name.includes('django')) return { icon: SiDjango, color: 'text-green-700' };
+  if (name.includes('flask')) return { icon: SiFlask, color: 'text-gray-600' };
+  if (name.includes('java')) return { icon: FaJava, color: 'text-red-500' };
+  if (name.includes('spring')) return { icon: SiSpringboot, color: 'text-green-500' };
+  
+  // Databases
+  if (name.includes('mongo')) return { icon: SiMongodb, color: 'text-green-500' };
+  if (name.includes('mysql')) return { icon: SiMysql, color: 'text-blue-600' };
+  if (name.includes('postgres')) return { icon: SiPostgresql, color: 'text-blue-700' };
+  if (name.includes('redis')) return { icon: SiRedis, color: 'text-red-500' };
+  if (name.includes('database')) return { icon: FaDatabase, color: 'text-purple-400' };
+  if (name.includes('graphql')) return { icon: SiGraphql, color: 'text-pink-500' };
+  
+  // DevOps & Tools
+  if (name.includes('docker')) return { icon: FaDocker, color: 'text-blue-500' };
+  if (name.includes('kubernetes') || name.includes('k8s')) return { icon: SiKubernetes, color: 'text-blue-600' };
+  if (name.includes('jenkins')) return { icon: SiJenkins, color: 'text-red-600' };
+  if (name.includes('git') && !name.includes('github')) return { icon: FaGitAlt, color: 'text-orange-500' };
+  if (name.includes('github')) return { icon: SiGithub, color: 'text-gray-400' };
+  if (name.includes('postman')) return { icon: SiPostman, color: 'text-orange-400' };
+  if (name.includes('figma')) return { icon: FaFigma, color: 'text-purple-500' };
+  
+  // Cloud & Hosting
+  if (name.includes('aws')) return { icon: FaAws, color: 'text-orange-500' };
+  if (name.includes('vercel')) return { icon: SiVercel, color: 'text-gray-800' };
+  if (name.includes('netlify')) return { icon: SiNetlify, color: 'text-teal-500' };
+  if (name.includes('heroku')) return { icon: SiHeroku, color: 'text-purple-500' };
+  if (name.includes('firebase')) return { icon: SiFirebase, color: 'text-yellow-500' };
+  if (name.includes('supabase')) return { icon: SiSupabase, color: 'text-green-500' };
+  
+  // MERN Stack
+  if (name.includes('mern')) return { icon: FaReact, color: 'text-purple-400' };
+  
+  // Default
+  return { icon: FaCode, color: 'text-blue-400' };
+};
 
 const Skills = ({ darkMode }) => {
   const { translate } = useLanguage();
@@ -70,11 +153,12 @@ const Skills = ({ darkMode }) => {
       }), {})).map(([title, values]) => ({ 
         title, 
         skills: values.map((skill) => {
+          const { icon, color } = getSkillIcon(skill.name);
           return {
             ...skill,
             level: skill.proficiency,
-            icon: FaCode,
-            color: "text-blue-400",
+            icon: icon,
+            color: color,
           };
         })
       }))

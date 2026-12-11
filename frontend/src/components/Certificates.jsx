@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   FaCertificate,
   FaTrophy,
@@ -89,29 +89,33 @@ const Certificates = ({ darkMode }) => {
       skills: ["Leadership", "Excellence", "Achievement"],
     },
   ];
-  const certificates = Array.isArray(data?.certificates)
-    ? data.certificates.map((certificate) => {
-        // Use images array from certificate_images table
-        let certImages = [];
-        if (certificate.images && certificate.images.length > 0) {
-          certImages = certificate.images.map(img => assetUrl(img.imageKey));
-        } else if (certificate.fileKey) {
-          // Fallback to single fileKey if no gallery images
-          certImages = [assetUrl(certificate.fileKey)];
-        }
-        
-        return {
-          ...certificate,
-          issuer: certificate.issuer,
-          year: certificate.issueDate || "",
-          image: certImages.length > 0 ? certImages[0] : undefined, // Use first image for display
-          images: certImages, // Store all images for potential carousel
-          skills: [],
-          icon: FaCertificate,
-          color: "from-blue-500 to-purple-600"
-        };
-      })
-    : staticCertificates;
+  const certificates = useMemo(() => {
+    if (!Array.isArray(data?.certificates) || data.certificates.length === 0) {
+      return staticCertificates;
+    }
+    
+    return data.certificates.map((certificate) => {
+      // Use images array from certificate_images table
+      let certImages = [];
+      if (certificate.images && certificate.images.length > 0) {
+        certImages = certificate.images.map(img => assetUrl(img.imageKey));
+      } else if (certificate.fileKey) {
+        // Fallback to single fileKey if no gallery images
+        certImages = [assetUrl(certificate.fileKey)];
+      }
+      
+      return {
+        ...certificate,
+        issuer: certificate.issuer,
+        year: certificate.issueDate || "",
+        image: certImages.length > 0 ? certImages[0] : undefined,
+        images: certImages,
+        skills: [],
+        icon: FaCertificate,
+        color: "from-blue-500 to-purple-600"
+      };
+    });
+  }, [data?.certificates]);
 
   const achievements = [
     {
