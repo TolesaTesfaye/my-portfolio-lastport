@@ -15,42 +15,6 @@ import { translations as t } from "../translations";
 import { usePortfolioData } from "../context/PortfolioDataContext";
 import { assetUrl } from "../lib/api";
 
-// Image component with error handling and lazy loading
-const OptimizedImage = ({ src, alt, className, fallbackIcon: FallbackIcon, color }) => {
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  if (error || !src) {
-    return (
-      <div className={`flex items-center justify-center bg-gradient-to-br ${color || 'from-gray-500 to-gray-600'}`}>
-        <FallbackIcon className="text-6xl text-white/90 drop-shadow-lg" />
-      </div>
-    );
-  }
-
-  return (
-    <>
-      {loading && (
-        <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${color || 'from-gray-500 to-gray-600'}`}>
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
-        </div>
-      )}
-      <img
-        src={src}
-        alt={alt}
-        className={className}
-        loading="lazy"
-        onLoad={() => setLoading(false)}
-        onError={() => {
-          setError(true);
-          setLoading(false);
-        }}
-        style={{ display: loading ? 'none' : 'block' }}
-      />
-    </>
-  );
-};
-
 const Certificates = ({ darkMode }) => {
   const { translate } = useLanguage();
   const { data } = usePortfolioData();
@@ -89,27 +53,27 @@ const Certificates = ({ darkMode }) => {
       skills: ["Leadership", "Excellence", "Achievement"],
     },
   ];
+
   const certificates = useMemo(() => {
     if (!Array.isArray(data?.certificates) || data.certificates.length === 0) {
       return staticCertificates;
     }
     
     return data.certificates.map((certificate) => {
-      // Use images array from certificate_images table
-      let certImages = [];
+      let imageUrl = null;
+      
+      // Get first image from images array or use fileKey
       if (certificate.images && certificate.images.length > 0) {
-        certImages = certificate.images.map(img => assetUrl(img.imageKey));
+        imageUrl = assetUrl(certificate.images[0].imageKey);
       } else if (certificate.fileKey) {
-        // Fallback to single fileKey if no gallery images
-        certImages = [assetUrl(certificate.fileKey)];
+        imageUrl = assetUrl(certificate.fileKey);
       }
       
       return {
         ...certificate,
         issuer: certificate.issuer,
         year: certificate.issueDate || "",
-        image: certImages.length > 0 ? certImages[0] : undefined,
-        images: certImages,
+        image: imageUrl,
         skills: [],
         icon: FaCertificate,
         color: "from-blue-500 to-purple-600"
@@ -266,7 +230,7 @@ const Certificates = ({ darkMode }) => {
                 const Icon = cert.icon;
                 return (
                   <motion.div
-                    key={index}
+                    key={cert.id || index}
                     variants={itemVariants}
                     whileHover={{
                       y: -5,
@@ -279,21 +243,22 @@ const Certificates = ({ darkMode }) => {
                         : "bg-white/95 border-gray-200/80 hover:border-blue-400 shadow-xl hover:shadow-2xl"
                     }`}
                   >
-                    {/* Card Header with gradient */}
-                    <div
-                      className={`relative h-32 bg-gradient-to-br ${cert.color} flex items-center justify-center overflow-hidden`}
-                    >
+                    {/* Card Header - Simple image like Projects */}
+                    <div className={`relative h-32 bg-gradient-to-br ${cert.color} flex items-center justify-center overflow-hidden`}>
                       {cert.image ? (
-                        <OptimizedImage
+                        <img
                           src={cert.image}
-                          alt={`${cert.title} certificate`}
+                          alt={cert.title}
                           className="h-full w-full object-cover"
-                          fallbackIcon={Icon}
-                          color={cert.color}
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                            e.target.nextElementSibling.style.display = 'flex';
+                          }}
                         />
-                      ) : (
+                      ) : null}
+                      <div className="flex items-center justify-center w-full h-full" style={{ display: cert.image ? 'none' : 'flex' }}>
                         <Icon className="text-6xl text-white/90 drop-shadow-lg" />
-                      )}
+                      </div>
                       <span className="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm z-10">
                         {cert.year}
                       </span>
@@ -318,35 +283,41 @@ const Certificates = ({ darkMode }) => {
                       </p>
 
                       {/* Skills */}
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {cert.skills.map((skill, skillIndex) => (
-                          <span
-                            key={skillIndex}
-                            className={`text-xs px-2 py-1 rounded ${
-                              darkMode
-                                ? "bg-gray-700/50 text-gray-300"
-                                : "bg-gray-200 text-gray-700"
-                            }`}
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                      {cert.skills && cert.skills.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {cert.skills.map((skill, skillIndex) => (
+                            <span
+                              key={skillIndex}
+                              className={`text-xs px-2 py-1 rounded ${
+                                darkMode
+                                  ? "bg-gray-700/50 text-gray-300"
+                                  : "bg-gray-200 text-gray-700"
+                              }`}
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {/* View Certificate Button */}
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setSelectedCert(cert)}
-                        className={`w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                          darkMode
-                            ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
-                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                        }`}
-                      >
-                        <FaExternalLinkAlt className="text-xs" />
-                        <span>{translate(t.certView)}</span>
-                      </motion.button>
+                      {cert.credentialUrl && (
+                        <motion.a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className={`w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                            darkMode
+                              ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
+                              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                          }`}
+                        >
+                          <FaExternalLinkAlt className="text-xs" />
+                          <span>{translate(t.certView)}</span>
+                        </motion.a>
+                      )}
                     </div>
                   </motion.div>
                 );
@@ -415,91 +386,6 @@ const Certificates = ({ darkMode }) => {
           )}
         </AnimatePresence>
       </div>
-
-      {/* Certificate Modal */}
-      <AnimatePresence>
-        {selectedCert && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className={`relative w-full max-w-lg rounded-2xl overflow-hidden border ${
-                darkMode
-                  ? "bg-gray-900 border-gray-700"
-                  : "bg-white border-gray-200"
-              }`}
-            >
-              {selectedCert.image ? (
-                <div className="relative bg-gray-100">
-                  <OptimizedImage
-                    src={selectedCert.image}
-                    alt={`${selectedCert.title} certificate`}
-                    className="max-h-[28rem] w-full object-contain"
-                    fallbackIcon={selectedCert.icon}
-                    color={selectedCert.color}
-                  />
-                </div>
-              ) : (
-                <div
-                  className={`h-40 bg-gradient-to-br ${selectedCert.color} flex items-center justify-center`}
-                >
-                  <selectedCert.icon className="text-8xl text-white/90 drop-shadow-lg" />
-                </div>
-              )}
-              <div className="p-6">
-                <h3
-                  className={`text-2xl font-bold mb-2 ${darkMode ? "text-white" : "text-gray-900"}`}
-                >
-                  {selectedCert.title}
-                </h3>
-                <p
-                  className={`text-sm mb-4 ${darkMode ? "text-gray-400" : "text-gray-600"}`}
-                >
-                  {selectedCert.issuer} • {selectedCert.year}
-                </p>
-                <p
-                  className={`mb-4 ${darkMode ? "text-gray-300" : "text-gray-700"}`}
-                >
-                  {selectedCert.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {selectedCert.skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      className={`text-xs px-3 py-1 rounded-full ${
-                        darkMode
-                          ? "bg-gray-700/50 text-gray-300"
-                          : "bg-gray-100 text-gray-700"
-                      }`}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-                <button
-                  onClick={() => setSelectedCert(null)}
-                  className={`w-full px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                    darkMode
-                      ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Close
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };
