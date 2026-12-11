@@ -54,7 +54,10 @@ const Certificates = ({ darkMode }) => {
       return staticCertificates;
     }
     
-    return data.certificates.map((certificate) => {
+    // Filter to only show certificates (not achievements)
+    const certificatesOnly = data.certificates.filter(cert => cert.type === "certificate" || !cert.type);
+    
+    return certificatesOnly.map((certificate) => {
       let imageUrl = null;
       
       // Get first image from images array or use fileKey

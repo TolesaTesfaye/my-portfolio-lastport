@@ -62,12 +62,38 @@ const Achievements = ({ darkMode }) => {
     },
   ];
 
-  // If you want to load achievements from API in the future, you can add this:
+  // Load achievements from API (filtered by type="achievement")
   const achievements = useMemo(() => {
-    // For now, use static achievements
-    // In future, you can add achievements API endpoint
-    return staticAchievements;
-  }, []);
+    if (!Array.isArray(data?.certificates) || data.certificates.length === 0) {
+      return staticAchievements;
+    }
+    
+    // Filter to only show achievements
+    const achievementsOnly = data.certificates.filter(cert => cert.type === "achievement");
+    
+    if (achievementsOnly.length === 0) {
+      return staticAchievements;
+    }
+    
+    return achievementsOnly.map((achievement) => {
+      let imageUrl = null;
+      
+      // Get first image from images array or use fileKey
+      if (achievement.images && achievement.images.length > 0) {
+        imageUrl = assetUrl(achievement.images[0].imageKey);
+      } else if (achievement.fileKey) {
+        imageUrl = assetUrl(achievement.fileKey);
+      }
+      
+      return {
+        ...achievement,
+        year: achievement.issueDate || "",
+        image: imageUrl,
+        icon: FaTrophy,
+        color: "from-yellow-400 to-orange-500"
+      };
+    });
+  }, [data?.certificates]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -147,11 +173,22 @@ const Achievements = ({ darkMode }) => {
                     : "bg-white/95 border-gray-200/80 hover:border-yellow-400 shadow-xl hover:shadow-2xl"
                 }`}
               >
-                {/* Card Header with gradient and icon */}
+                {/* Card Header with gradient and icon or image */}
                 <div
                   className={`relative h-32 bg-gradient-to-br ${achievement.color} flex items-center justify-center overflow-hidden`}
                 >
-                  <div className="relative z-10">
+                  {achievement.image ? (
+                    <img
+                      src={achievement.image}
+                      alt={achievement.title}
+                      className="h-full w-full object-cover"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextElementSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className="relative z-10" style={{ display: achievement.image ? 'none' : 'flex' }}>
                     <Icon className="text-6xl text-white/90 drop-shadow-lg" />
                   </div>
                   <span className="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm z-10">
@@ -216,12 +253,30 @@ const Achievements = ({ darkMode }) => {
           >
             {/* Achievement Header */}
             <div
-              className={`h-48 bg-gradient-to-br ${selectedAchievement.color} flex flex-col items-center justify-center relative`}
+              className={`h-48 bg-gradient-to-br ${selectedAchievement.color} flex flex-col items-center justify-center relative overflow-hidden`}
             >
-              <selectedAchievement.icon className="text-8xl text-white/90 drop-shadow-lg" />
-              <span className="mt-4 text-sm font-semibold px-4 py-2 rounded-full bg-white/20 text-white backdrop-blur-sm">
-                {selectedAchievement.year}
-              </span>
+              {selectedAchievement.image ? (
+                <img
+                  src={selectedAchievement.image}
+                  alt={selectedAchievement.title}
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.nextElementSibling.style.display = 'flex';
+                  }}
+                />
+              ) : null}
+              <div className="flex flex-col items-center justify-center absolute inset-0" style={{ display: selectedAchievement.image ? 'none' : 'flex' }}>
+                <selectedAchievement.icon className="text-8xl text-white/90 drop-shadow-lg" />
+                <span className="mt-4 text-sm font-semibold px-4 py-2 rounded-full bg-white/20 text-white backdrop-blur-sm">
+                  {selectedAchievement.year}
+                </span>
+              </div>
+              {selectedAchievement.image && (
+                <span className="absolute top-3 right-3 text-sm font-semibold px-4 py-2 rounded-full bg-white/20 text-white backdrop-blur-sm z-10">
+                  {selectedAchievement.year}
+                </span>
+              )}
             </div>
 
             {/* Achievement Details */}

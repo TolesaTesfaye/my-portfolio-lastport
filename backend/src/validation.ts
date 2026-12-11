@@ -18,7 +18,8 @@ export const certificateSchema = z.object({
   issueDate: optionalString,
   credentialUrl: optionalUrl, 
   fileKey: optionalString, 
-  description: optionalString, 
+  description: optionalString,
+  type: z.enum(["certificate", "achievement"]).default("certificate"),
   published: z.boolean().default(true) 
 });
 export const socialSchema = z.object({ platform: z.string().min(1), url: z.string().url(), displayOrder: z.number().int().default(0), published: z.boolean().default(true) });
