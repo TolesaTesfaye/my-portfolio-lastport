@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "tsx src/migrate.ts",
     "db:seed": "tsx src/seed.ts",
-    "db:add-cert-type": "tsx run-certificate-type-migration.ts"
+    "db:add-cert-type": "tsx run-certificate-type-migration.ts",
+    "db:seed-achievements": "tsx seed-achievements.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.705.0",

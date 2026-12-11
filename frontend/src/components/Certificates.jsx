@@ -84,60 +84,13 @@ const Certificates = ({ darkMode }) => {
     });
   }, [data?.certificates]);
 
-  const staticAchievements = [
-    {
-      title: "SuccessBridge Platform Creator",
-      description:
-        "Developed and launched SuccessBridge, a comprehensive student management platform connecting students, teachers, and parents.",
-      icon: FaAward,
-      color: "from-blue-500 to-purple-600",
-      year: "2024",
-    },
-    {
-      title: "YouTube Content Creator",
-      description:
-        'Founded "Tolman Tube" YouTube channel, creating educational content and tutorials for students and developers.',
-      icon: FaTrophy,
-      color: "from-red-500 to-pink-600",
-      year: "2023",
-    },
-    {
-      title: "1K Subscribers Milestone",
-      description:
-        "Reached 1,000 subscribers on YouTube, marking a significant milestone in content creation journey.",
-      icon: FaMedal,
-      color: "from-yellow-400 to-orange-500",
-      year: "2024",
-    },
-    {
-      title: "Software Engineering Student",
-      description:
-        "Pursuing Bachelor's degree in Software Engineering at Haramaya University, maintaining strong academic performance.",
-      icon: FaGraduationCap,
-      color: "from-green-400 to-emerald-600",
-      year: "2021 - Present",
-    },
-    {
-      title: "Team Project Leadership",
-      description:
-        "Led the EAGLES TEAM project, demonstrating teamwork, leadership, and collaborative development skills.",
-      icon: FaCheckCircle,
-      color: "from-cyan-400 to-blue-600",
-      year: "2024",
-    },
-  ];
-
   const achievements = useMemo(() => {
     if (!Array.isArray(data?.certificates) || data.certificates.length === 0) {
-      return staticAchievements;
+      return [];
     }
     
     // Filter to only show achievements
     const achievementsOnly = data.certificates.filter(cert => cert.type === "achievement");
-    
-    if (achievementsOnly.length === 0) {
-      return staticAchievements;
-    }
     
     return achievementsOnly.map((achievement) => {
       let imageUrl = null;
@@ -149,10 +102,12 @@ const Certificates = ({ darkMode }) => {
         imageUrl = assetUrl(achievement.fileKey);
       }
       
+      // Map achievement to display format
       return {
         ...achievement,
         year: achievement.issueDate || "",
         image: imageUrl,
+        description: achievement.description || "",
         icon: FaTrophy,
         color: "from-yellow-400 to-orange-500"
       };
@@ -364,7 +319,15 @@ const Certificates = ({ darkMode }) => {
               exit={{ opacity: 0, y: -20 }}
               className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
             >
-              {achievements.map((achievement, index) => {
+              {achievements.length === 0 ? (
+                <div className="col-span-full text-center py-12">
+                  <FaTrophy className={`text-6xl mx-auto mb-4 ${darkMode ? "text-gray-600" : "text-gray-300"}`} />
+                  <p className={`text-lg ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
+                    No achievements yet. Add them from the admin panel!
+                  </p>
+                </div>
+              ) : (
+                achievements.map((achievement, index) => {
                 const Icon = achievement.icon;
                 return (
                   <motion.div
@@ -432,7 +395,7 @@ const Certificates = ({ darkMode }) => {
                     </div>
                   </motion.div>
                 );
-              })}
+              }))}
             </motion.div>
           )}
         </AnimatePresence>
