@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { compress } from "hono/compress";
 import { drizzle } from "drizzle-orm/neon-http";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { deleteCookie, getCookie } from "hono/cookie";
 import { neon } from "@neondatabase/serverless";
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
