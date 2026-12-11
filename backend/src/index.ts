@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { compress } from "hono/compress";
 import { drizzle } from "drizzle-orm/neon-http";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { deleteCookie, getCookie } from "hono/cookie";
 import { neon } from "@neondatabase/serverless";
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
@@ -136,9 +136,8 @@ app.get("/api/services", async (c) => {
     
     if (!rows || rows.length === 0) return c.json([]);
     
-    // Batch fetch all service images
-    const serviceIds = rows.map((service: any) => service.id);
-    const allImages = serviceIds.length > 0 ? await c.env.DB.select().from(serviceImages).where(inArray(serviceImages.serviceId, serviceIds)).orderBy(asc(serviceImages.displayOrder)) : [];
+    // Fetch all service images at once
+    const allImages = await c.env.DB.select().from(serviceImages).orderBy(asc(serviceImages.displayOrder));
     
     const imagesMap = new Map<string, any[]>();
     for (const img of allImages) {
@@ -182,12 +181,8 @@ app.get("/api/skills", async (c) => {
       return c.json([]);
     }
     
-    // Batch fetch all skill images in one query instead of N+1 queries
-    const skillIds = rows.map((skill: any) => skill.id);
-    const allImages = await c.env.DB.select()
-      .from(skillImages)
-      .where(inArray(skillImages.skillId, skillIds))
-      .orderBy(asc(skillImages.displayOrder));
+    // Fetch all skill images at once (better than N+1 individual queries)
+    const allImages = await c.env.DB.select().from(skillImages).orderBy(asc(skillImages.displayOrder));
     
     // Create a map for efficient lookup
     const imagesMap = new Map<string, any[]>();
@@ -234,9 +229,8 @@ app.get("/api/experience", async (c) => {
     
     if (!rows || rows.length === 0) return c.json([]);
     
-    // Batch fetch all images
-    const expIds = rows.map((exp: any) => exp.id);
-    const allImages = expIds.length > 0 ? await c.env.DB.select().from(experienceImages).where(inArray(experienceImages.experienceId, expIds)).orderBy(asc(experienceImages.displayOrder)) : [];
+    // Fetch all images at once
+    const allImages = await c.env.DB.select().from(experienceImages).orderBy(asc(experienceImages.displayOrder));
     
     const imagesMap = new Map<string, any[]>();
     for (const img of allImages) {
@@ -266,9 +260,8 @@ app.get("/api/education", async (c) => {
     
     if (!rows || rows.length === 0) return c.json([]);
     
-    // Batch fetch all images
-    const eduIds = rows.map((edu: any) => edu.id);
-    const allImages = eduIds.length > 0 ? await c.env.DB.select().from(educationImages).where(inArray(educationImages.educationId, eduIds)).orderBy(asc(educationImages.displayOrder)) : [];
+    // Fetch all images at once
+    const allImages = await c.env.DB.select().from(educationImages).orderBy(asc(educationImages.displayOrder));
     
     const imagesMap = new Map<string, any[]>();
     for (const img of allImages) {
@@ -299,9 +292,8 @@ app.get("/api/certificates", async (c) => {
     
     if (!rows || rows.length === 0) return c.json([]);
     
-    // Batch fetch all images
-    const certIds = rows.map((cert: any) => cert.id);
-    const allImages = certIds.length > 0 ? await c.env.DB.select().from(certificateImages).where(inArray(certificateImages.certificateId, certIds)).orderBy(asc(certificateImages.displayOrder)) : [];
+    // Fetch all images at once
+    const allImages = await c.env.DB.select().from(certificateImages).orderBy(asc(certificateImages.displayOrder));
     
     const imagesMap = new Map<string, any[]>();
     for (const img of allImages) {
@@ -334,11 +326,10 @@ app.get("/api/projects", async (c) => {
     
     if (!rows || rows.length === 0) return c.json([]);
     
-    // Batch fetch all technologies and images
-    const projectIds = rows.map((proj: any) => proj.id);
+    // Fetch all technologies and images at once
     const [allTech, allImages] = await Promise.all([
-      projectIds.length > 0 ? c.env.DB.select().from(projectTechnologies).where(inArray(projectTechnologies.projectId, projectIds)) : [],
-      projectIds.length > 0 ? c.env.DB.select().from(projectImages).where(inArray(projectImages.projectId, projectIds)).orderBy(asc(projectImages.displayOrder)) : []
+      c.env.DB.select().from(projectTechnologies),
+      c.env.DB.select().from(projectImages).orderBy(asc(projectImages.displayOrder))
     ]);
     
     const techMap = new Map<string, string[]>();
