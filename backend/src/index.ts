@@ -322,12 +322,38 @@ app.post("/api/certificates", async (c) => {
 });
 app.put("/api/certificates/:id", async (c) => { 
   try {
-    const input = await parse(c, certificateSchema.partial()); 
+    console.log("PUT /api/certificates/:id - ID:", c.req.param("id"));
+    const rawBody = await c.req.text();
+    console.log("Request body:", rawBody);
+    
+    let bodyJson;
+    try {
+      bodyJson = JSON.parse(rawBody);
+    } catch (parseError) {
+      console.error("JSON parse error:", parseError);
+      return c.json({ error: "Invalid JSON in request body" }, 400);
+    }
+    
+    const validation = certificateSchema.partial().safeParse(bodyJson);
+    if (!validation.success) {
+      console.error("Validation error:", validation.error);
+      return c.json({ error: "Invalid input", details: validation.error.errors }, 400);
+    }
+    
+    const input = validation.data;
+    console.log("Validated input:", input);
+    
     await c.env.DB.update(certificates).set({ ...input, updatedAt: now() }).where(eq(certificates.id, c.req.param("id"))); 
+    console.log("Certificate updated successfully");
+    
     return c.json({ id: c.req.param("id"), ...input }); 
   } catch (error) {
     console.error("Update certificate error:", error);
-    return c.json({ error: "Failed to update certificate", details: error instanceof Error ? error.message : String(error) }, 500);
+    console.error("Error stack:", error instanceof Error ? error.stack : "No stack");
+    return c.json({ 
+      error: "Failed to update certificate", 
+      details: error instanceof Error ? error.message : String(error) 
+    }, 500);
   }
 });
 app.delete("/api/certificates/:id", async (c) => { await c.env.DB.delete(certificates).where(eq(certificates.id, c.req.param("id"))); return c.body(null, 204); });
