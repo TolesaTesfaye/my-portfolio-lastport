@@ -308,8 +308,28 @@ app.get("/api/certificates", async (c) => {
   }
 });
 app.get("/api/certificates/:id", async (c) => { const cert = (await c.env.DB.select().from(certificates).where(eq(certificates.id, c.req.param("id"))))[0]; if (!cert) return c.json({ error: "Not found" }, 404); const images = await c.env.DB.select().from(certificateImages).where(eq(certificateImages.certificateId, cert.id)).orderBy(asc(certificateImages.displayOrder)); return c.json({ ...cert, images: images.map((img: any) => ({ id: img.id, imageKey: img.imageKey, displayOrder: img.displayOrder })) }); });
-app.post("/api/certificates", async (c) => { const input = await parse(c, certificateSchema); const timestamp = now(); const cert = { id: id(), ...input, createdAt: timestamp, updatedAt: timestamp }; await c.env.DB.insert(certificates).values(cert); return c.json(cert, 201); });
-app.put("/api/certificates/:id", async (c) => { const input = await parse(c, certificateSchema.partial()); await c.env.DB.update(certificates).set({ ...input, updatedAt: now() }).where(eq(certificates.id, c.req.param("id"))); return c.json({ id: c.req.param("id"), ...input }); });
+app.post("/api/certificates", async (c) => { 
+  try {
+    const input = await parse(c, certificateSchema); 
+    const timestamp = now(); 
+    const cert = { id: id(), ...input, createdAt: timestamp, updatedAt: timestamp }; 
+    await c.env.DB.insert(certificates).values(cert); 
+    return c.json(cert, 201); 
+  } catch (error) {
+    console.error("Create certificate error:", error);
+    return c.json({ error: "Failed to create certificate", details: error instanceof Error ? error.message : String(error) }, 500);
+  }
+});
+app.put("/api/certificates/:id", async (c) => { 
+  try {
+    const input = await parse(c, certificateSchema.partial()); 
+    await c.env.DB.update(certificates).set({ ...input, updatedAt: now() }).where(eq(certificates.id, c.req.param("id"))); 
+    return c.json({ id: c.req.param("id"), ...input }); 
+  } catch (error) {
+    console.error("Update certificate error:", error);
+    return c.json({ error: "Failed to update certificate", details: error instanceof Error ? error.message : String(error) }, 500);
+  }
+});
 app.delete("/api/certificates/:id", async (c) => { await c.env.DB.delete(certificates).where(eq(certificates.id, c.req.param("id"))); return c.body(null, 204); });
 
 // Certificate Images API
