@@ -130,14 +130,14 @@ export const translations = {
 
   // Certificates
   certTitle: {
-    en: "Certificates",
-    om: "Ragaa",
-    am: "የምስክር ወረቀቶች",
+    en: "Certificates & Achievements",
+    om: "Ragaa fi Galma Ga'iinsa",
+    am: "የምስክር ወረቀቶች እና ስኬቶች",
   },
   certSubtitle: {
-    en: "Professional certifications and completed courses",
-    om: "Ragaa ogummaa fi korsiiwwan xumure",
-    am: "የሙያ የምስክር ወረቀቶች እና የተጠናቀቁ ኮርሶች",
+    en: "Professional certifications, courses, and notable achievements",
+    om: "Ragaa ogummaa, korsiiwwan, fi galma ga'iinsa beekamoo",
+    am: "የሙያ የምስክር ወረቀቶች፣ ኮርሶች እና ታዋቂ ስኬቶች",
   },
   certTabCert: { en: "Certificates", om: "Ragaa", am: "የምስክር ወረቀቶች" },
   certTabAchieve: { en: "Achievements", om: "Galma Ga'iinsa", am: "ስኬቶች" },
