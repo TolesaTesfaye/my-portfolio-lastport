@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-const optionalUrl = z.string().url().optional().or(z.literal("")).nullable();
+const optionalUrl = z.preprocess(
+  (val) => (val === "" || val === null || val === undefined) ? null : val,
+  z.string().url().nullable().optional()
+);
 const optionalString = z.string().optional().or(z.literal("")).nullable();
 
 export const loginSchema = z.object({ email: z.string().email(), password: z.string().min(8).max(200) });
