@@ -1,204 +1,89 @@
-# Tolesa Tesfaye - Portfolio
+# 👋 Hi, I'm Tolesa Tesfaye
 
-Modern, full-stack portfolio website showcasing projects, skills, and experience.
+### 🎓 Software Engineering Student | Full-Stack Developer
 
-## 🚀 Tech Stack
+Welcome to my GitHub profile!
 
-### Frontend
-- **React** with Vite
-- **Tailwind CSS** for styling  
-- **Framer Motion** for animations
-- Deployed on **Vercel**
+I'm a 5th-year Software Engineering student passionate about building modern applications, solving real-world problems, and continuously improving my software development skills.
 
-### Backend
-- **Hono** web framework
-- **Drizzle ORM** with **Neon PostgreSQL**
-- **Backblaze B2** for file storage
-- Deployed on **Render**
+## 🚀 About Me
 
-## 📦 Project Structure
+- 🎓 5th-year Software Engineering student
+- 💻 Interested in Full-Stack Development
+- 🌱 Exploring modern software development technologies
+- 🧠 Passionate about Object-Oriented Programming and Software Engineering
+- 🎯 Focused on building practical and meaningful software solutions
+- 🤝 Open to collaboration and new opportunities
 
-```
-my-portfolio-lastport/
-├── frontend/              # React application
-│   ├── src/
-│   ├── public/           # Static assets
-│   └── package.json
-│
-├── backend/              # API server
-│   ├── src/
-│   │   ├── index.ts     # Main API
-│   │   ├── server.ts    # Node server
-│   │   └── db/          # Database schema
-│   ├── .dev.vars        # Local environment variables
-│   └── package.json
-│
-├── render.yaml          # Render deployment config
-├── vercel.json          # Vercel deployment config
-└── deploy.sh            # Deployment script
-```
+---
 
-## 🛠️ Local Development
+## 💻 Programming Languages
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-- Neon PostgreSQL database
-- Backblaze B2 account (optional, for file uploads)
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=python,cpp,js,php,java,cs,html,css" />
+</p>
 
-### Setup
+## ⚡ Frameworks & Technologies
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/TolesaTesfaye/my-portfolio-lastport.git
-   cd my-portfolio-lastport
-   ```
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=dotnet,nodejs,spring,react,tailwind" />
+</p>
 
-2. **Install dependencies**
-   ```bash
-   # Frontend
-   cd frontend
-   npm install
+## 🛠️ Development Tools
 
-   # Backend
-   cd ../backend
-   npm install
-   ```
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=git,github,docker,postman,vscode,visualstudio" />
+</p>
 
-3. **Configure environment variables**
+---
 
-   **Frontend** (`.env.local`):
-   ```env
-   VITE_API_URL=http://localhost:8787
-   ```
+## 🌐 Featured Projects
 
-   **Backend** (`.dev.vars`):
-   ```env
-   DATABASE_URL=postgresql://user:password@host/database
-   FRONTEND_ORIGIN=http://localhost:5173
-   SESSION_SECRET=your-secret-key
-   ADMIN_SETUP_TOKEN=your-setup-token
-   
-   # Optional: B2 Storage
-   B2_KEY_ID=your_key_id
-   B2_APPLICATION_KEY=your_app_key
-   B2_BUCKET_NAME=your_bucket
-   B2_ENDPOINT=https://s3.us-east-005.backblazeb2.com
-   B2_REGION=us-east-005
-   ```
+### 1. Success Bridge
+A web-based application project.
 
-4. **Set up database**
-   ```bash
-   cd backend
-   npm run db:migrate
-   npm run db:seed
-   ```
+🔗 [Live Demo](https://success-bridge-ten.vercel.app/)
 
-5. **Start development servers**
-   ```bash
-   # Backend (terminal 1)
-   cd backend
-   npm run dev
+### 2. Gamataa Barattoota Adaa fi Bargaa
+A web project focused on students.
 
-   # Frontend (terminal 2)
-   cd frontend
-   npm run dev
-   ```
+🔗 [Live Demo](https://gamataa-barattoota-ada-aa-bargaa.vercel.app/)
 
-   Open http://localhost:5173 in your browser.
+### 3. Personal Portfolio
+My personal portfolio website showcasing my work and development journey.
 
-## 📤 Deployment
+🔗 [Live Demo](https://my-portfolio-lastport.vercel.app/)
 
-### Frontend (Vercel)
-```bash
-cd frontend
-npm run build
-npx vercel --prod
-```
+---
 
-Or connect your GitHub repository to Vercel for automatic deployments.
+## 📊 GitHub Statistics
 
-### Backend (Render)
-1. Connect your GitHub repository to Render
-2. Add environment variables in Render dashboard
-3. Deploy automatically on git push
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=TolesaTesfaye&show_icons=true&theme=tokyonight" height="165"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=TolesaTesfaye&layout=compact&theme=tokyonight" height="165"/>
+</p>
 
-## 🔑 Admin Access
+---
 
-Create an admin account:
+## 📫 Connect With Me
 
-```bash
-curl -X POST http://localhost:8787/api/auth/setup \
-  -H "Content-Type: application/json" \
-  -H "x-setup-token: your-setup-token" \
-  -d '{"email":"admin@example.com","password":"your-secure-password"}'
-```
+<p align="left">
+  <a href="https://github.com/TolesaTesfaye">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  </a>
+  <a href="mailto:tolesatesfaye273@gmail.com">
+    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
+  </a>
+</p>
 
-Login at: `/admin`
+- 📧 Email: tolesatesfaye273@gmail.com
+- 📱 Phone: 0975863448
+- 🌍 GitHub: [TolesaTesfaye](https://github.com/TolesaTesfaye)
 
-## 📝 Features
+---
 
-- 🎨 Modern, responsive design
-- 🌙 Dark mode
-- 📱 Mobile-friendly
-- 🔐 Admin dashboard for content management
-- 📊 Project showcases with screenshots
-- 🎓 Education and certificates
-- 💼 Work experience timeline
-- 📧 Contact form
-- 🌐 Multilingual support (English, Amharic)
-
-## 🧪 Testing B2 Storage
-
-```bash
-cd backend
-node test-b2-upload.js
-```
-
-## 🔄 Migrate Images to B2
-
-```bash
-cd backend
-node migrate-images-to-b2.js
-```
-
-## 📚 API Endpoints
-
-### Public
-- `GET /api/profile` - Get profile information
-- `GET /api/skills` - List skills
-- `GET /api/experience` - List work experience
-- `GET /api/projects` - List projects
-- `GET /api/education` - List education
-- `GET /api/certificates` - List certificates
-- `GET /api/social-links` - List social media links
-- `POST /api/contact` - Submit contact form
-
-### Admin (requires authentication)
-- `POST /api/auth/login` - Login
-- `POST /api/auth/logout` - Logout
-- `GET /api/auth/me` - Get current user
-- `POST /api/upload` - Upload file to B2
-- `GET /api/files/:key` - Get file from B2
-- CRUD operations for all content types
-
-## 🤝 Contributing
-
-Contributions welcome! Please open an issue or submit a pull request.
-
-## 📄 License
-
-MIT License - feel free to use this project for your own portfolio!
-
-## 👤 Author
-
-**Tolesa Tesfaye**
-- GitHub: [@TolesaTesfaye](https://github.com/TolesaTesfaye)
-- Email: tolesatesfay273@gmail.com
-
-## 🙏 Acknowledgments
-
-- Built with modern web technologies
-- Deployed on Vercel and Render
-- Database hosted on Neon
-- Files stored on Backblaze B2
+<p align="center">
+  <b>⭐ Thanks for visiting my profile!</b>
+  <br/>
+  "Keep Learning, Keep Building, Keep Growing."
+</p>
