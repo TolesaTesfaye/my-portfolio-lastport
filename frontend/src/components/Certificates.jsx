@@ -301,23 +301,19 @@ const Certificates = ({ darkMode }) => {
                       )}
 
                       {/* View Certificate Button */}
-                      {cert.credentialUrl && (
-                        <motion.a
-                          href={cert.credentialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className={`w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                            darkMode
-                              ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
-                              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                          }`}
-                        >
-                          <FaExternalLinkAlt className="text-xs" />
-                          <span>{translate(t.certView)}</span>
-                        </motion.a>
-                      )}
+                      <motion.button
+                        onClick={() => setSelectedCert(cert)}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className={`w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                          darkMode
+                            ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        }`}
+                      >
+                        <FaExternalLinkAlt className="text-xs" />
+                        <span>{translate(t.certView)}</span>
+                      </motion.button>
                     </div>
                   </motion.div>
                 );
@@ -386,6 +382,123 @@ const Certificates = ({ darkMode }) => {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Certificate Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className={`relative w-full max-w-4xl rounded-2xl overflow-hidden border ${
+                darkMode
+                  ? "bg-gray-900 border-gray-700"
+                  : "bg-white border-gray-200"
+              }`}
+            >
+              {/* Certificate Image */}
+              {selectedCert.image ? (
+                <div className="relative bg-gray-100">
+                  <img
+                    src={selectedCert.image}
+                    alt={selectedCert.title}
+                    className="w-full max-h-[70vh] object-contain"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextElementSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div 
+                    className={`w-full h-64 bg-gradient-to-br ${selectedCert.color} flex items-center justify-center`}
+                    style={{ display: 'none' }}
+                  >
+                    <selectedCert.icon className="text-8xl text-white/90 drop-shadow-lg" />
+                  </div>
+                </div>
+              ) : (
+                <div className={`h-64 bg-gradient-to-br ${selectedCert.color} flex items-center justify-center`}>
+                  <selectedCert.icon className="text-8xl text-white/90 drop-shadow-lg" />
+                </div>
+              )}
+
+              {/* Certificate Details */}
+              <div className="p-6">
+                <h3
+                  className={`text-2xl font-bold mb-2 ${darkMode ? "text-white" : "text-gray-900"}`}
+                >
+                  {selectedCert.title}
+                </h3>
+                <p
+                  className={`text-sm mb-4 ${darkMode ? "text-gray-400" : "text-gray-600"}`}
+                >
+                  {selectedCert.issuer} • {selectedCert.year}
+                </p>
+                <p
+                  className={`mb-4 ${darkMode ? "text-gray-300" : "text-gray-700"}`}
+                >
+                  {selectedCert.description}
+                </p>
+
+                {/* Skills */}
+                {selectedCert.skills && selectedCert.skills.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {selectedCert.skills.map((skill, index) => (
+                      <span
+                        key={index}
+                        className={`text-xs px-3 py-1 rounded-full ${
+                          darkMode
+                            ? "bg-gray-700/50 text-gray-300"
+                            : "bg-gray-100 text-gray-700"
+                        }`}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Buttons */}
+                <div className="flex gap-3">
+                  {selectedCert.credentialUrl && (
+                    <a
+                      href={selectedCert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                        darkMode
+                          ? "bg-blue-600 text-white hover:bg-blue-700"
+                          : "bg-blue-500 text-white hover:bg-blue-600"
+                      }`}
+                    >
+                      <FaExternalLinkAlt className="text-xs" />
+                      <span>View Credential</span>
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setSelectedCert(null)}
+                    className={`flex-1 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                      darkMode
+                        ? "bg-gray-700/50 text-gray-300 hover:bg-gray-600/50 hover:text-white"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    }`}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
