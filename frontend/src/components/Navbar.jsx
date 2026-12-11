@@ -12,6 +12,7 @@ import {
   FaCogs,
   FaCertificate,
   FaRoad,
+  FaTrophy,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { HiCode } from "react-icons/hi";
@@ -81,6 +82,12 @@ const Navbar = ({
       href: "#certificates",
       icon: FaCertificate,
       sectionId: "certificates",
+    },
+    {
+      name: translate(t.navAchievements),
+      href: "#achievements",
+      icon: FaTrophy,
+      sectionId: "achievements",
     },
     {
       name: translate(t.navJourney),

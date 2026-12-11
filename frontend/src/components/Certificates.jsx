@@ -2,13 +2,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import {
   FaCertificate,
-  FaTrophy,
-  FaAward,
-  FaMedal,
-  FaGraduationCap,
   FaCode,
   FaExternalLinkAlt,
-  FaCheckCircle,
+  FaAward,
 } from "react-icons/fa";
 import { useLanguage } from "../context/LanguageContext";
 import { translations as t } from "../translations";
@@ -18,7 +14,6 @@ import { assetUrl } from "../lib/api";
 const Certificates = ({ darkMode }) => {
   const { translate } = useLanguage();
   const { data } = usePortfolioData();
-  const [activeTab, setActiveTab] = useState("certificates");
   const [selectedCert, setSelectedCert] = useState(null);
 
   const staticCertificates = [
@@ -81,49 +76,6 @@ const Certificates = ({ darkMode }) => {
     });
   }, [data?.certificates]);
 
-  const achievements = [
-    {
-      title: "SuccessBridge Platform Creator",
-      description:
-        "Developed and launched SuccessBridge, a comprehensive student management platform connecting students, teachers, and parents.",
-      icon: FaAward,
-      color: "from-blue-500 to-purple-600",
-      year: "2024",
-    },
-    {
-      title: "YouTube Content Creator",
-      description:
-        'Founded "Tolman Tube" YouTube channel, creating educational content and tutorials for students and developers.',
-      icon: FaTrophy,
-      color: "from-red-500 to-pink-600",
-      year: "2023",
-    },
-    {
-      title: "1K Subscribers Milestone",
-      description:
-        "Reached 1,000 subscribers on YouTube, marking a significant milestone in content creation journey.",
-      icon: FaMedal,
-      color: "from-yellow-400 to-orange-500",
-      year: "2024",
-    },
-    {
-      title: "Software Engineering Student",
-      description:
-        "Pursuing Bachelor's degree in Software Engineering at Haramaya University, maintaining strong academic performance.",
-      icon: FaGraduationCap,
-      color: "from-green-400 to-emerald-600",
-      year: "2021 - Present",
-    },
-    {
-      title: "Team Project Leadership",
-      description:
-        "Led the EAGLES TEAM project, demonstrating teamwork, leadership, and collaborative development skills.",
-      icon: FaCheckCircle,
-      color: "from-cyan-400 to-blue-600",
-      year: "2024",
-    },
-  ];
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -178,54 +130,13 @@ const Certificates = ({ darkMode }) => {
           </p>
         </motion.div>
 
-        {/* Tabs */}
-        <div className="flex justify-center mb-12">
-          <div
-            className={`inline-flex rounded-full p-1 backdrop-blur-sm border ${
-              darkMode
-                ? "bg-gray-800/50 border-gray-700"
-                : "bg-white/80 border-gray-200"
-            }`}
-          >
-            <button
-              onClick={() => setActiveTab("certificates")}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex items-center space-x-2 ${
-                activeTab === "certificates"
-                  ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg"
-                  : darkMode
-                    ? "text-gray-400 hover:text-white"
-                    : "text-gray-600 hover:text-blue-600"
-              }`}
-            >
-              <FaCertificate />
-              <span>{translate(t.certTabCert)}</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("achievements")}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex items-center space-x-2 ${
-                activeTab === "achievements"
-                  ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg"
-                  : darkMode
-                    ? "text-gray-400 hover:text-white"
-                    : "text-gray-600 hover:text-blue-600"
-              }`}
-            >
-              <FaTrophy />
-              <span>{translate(t.certTabAchieve)}</span>
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence mode="wait">
-          {activeTab === "certificates" ? (
-            <motion.div
-              key="certificates"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              exit={{ opacity: 0, y: -20 }}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
               {certificates.map((cert, index) => {
                 const Icon = cert.icon;
                 return (
@@ -319,69 +230,7 @@ const Certificates = ({ darkMode }) => {
                 );
               })}
             </motion.div>
-          ) : (
-            <motion.div
-              key="achievements"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              exit={{ opacity: 0, y: -20 }}
-              className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"
-            >
-              {achievements.map((achievement, index) => {
-                const Icon = achievement.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    variants={itemVariants}
-                    whileHover={{
-                      y: -5,
-                      scale: 1.02,
-                      boxShadow: "0 15px 30px rgba(59, 130, 246, 0.2)",
-                    }}
-                    className={`group relative backdrop-blur-sm rounded-xl overflow-hidden border transition-all duration-300 ${
-                      darkMode
-                        ? "bg-gray-800/50 border-gray-700 hover:border-blue-500/50"
-                        : "bg-white/95 border-gray-200/80 hover:border-blue-400 shadow-xl hover:shadow-2xl"
-                    }`}
-                  >
-                    <div className="p-6 flex items-start space-x-4">
-                      <div
-                        className={`flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br ${achievement.color} flex items-center justify-center`}
-                      >
-                        <Icon className="text-2xl text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-2">
-                          <h3
-                            className={`text-lg font-semibold ${darkMode ? "text-white" : "text-gray-900"}`}
-                          >
-                            {achievement.title}
-                          </h3>
-                          <span
-                            className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                              darkMode
-                                ? "bg-gray-700/50 text-gray-300"
-                                : "bg-gray-100 text-gray-600"
-                            }`}
-                          >
-                            {achievement.year}
-                          </span>
-                        </div>
-                        <p
-                          className={`text-sm ${darkMode ? "text-gray-400" : "text-gray-600"}`}
-                        >
-                          {achievement.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          </div>
 
       {/* Certificate Modal */}
       <AnimatePresence>

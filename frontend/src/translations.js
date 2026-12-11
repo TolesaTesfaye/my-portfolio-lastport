@@ -6,6 +6,7 @@ export const translations = {
   navSkills: { en: "Skills", om: "Dandeettii", am: "ክህሎቶች" },
   navProjects: { en: "Projects", om: "Pirojektii", am: "ፕሮጀክቶች" },
   navCertificates: { en: "Certificates", om: "Ragaa", am: "የምስክር ወረቀቶች" },
+  navAchievements: { en: "Achievements", om: "Milkaa'ina", am: "ስኬቶች" },
   navJourney: { en: "Journey", om: "Deemsa Koo", am: "ጉዞዬ" },
   navContact: { en: "Contact", om: "Qunnamaa", am: "ያግኙኝ" },
 
@@ -129,14 +130,14 @@ export const translations = {
 
   // Certificates
   certTitle: {
-    en: "Certificates & Achievements",
-    om: "Ragaa fi Galma Ga'iinsa",
-    am: "የምስክር ወረቀቶች እና ስኬቶች",
+    en: "Certificates",
+    om: "Ragaa",
+    am: "የምስክር ወረቀቶች",
   },
   certSubtitle: {
-    en: "Professional certifications, courses, and notable achievements",
-    om: "Ragaa ogummaa, korsiiwwan, fi galma ga'iinsa beekamoo",
-    am: "የሙያ የምስክር ወረቀቶች፣ ኮርሶች እና ታዋቂ ስኬቶች",
+    en: "Professional certifications and completed courses",
+    om: "Ragaa ogummaa fi korsiiwwan xumure",
+    am: "የሙያ የምስክር ወረቀቶች እና የተጠናቀቁ ኮርሶች",
   },
   certTabCert: { en: "Certificates", om: "Ragaa", am: "የምስክር ወረቀቶች" },
   certTabAchieve: { en: "Achievements", om: "Galma Ga'iinsa", am: "ስኬቶች" },
@@ -144,6 +145,18 @@ export const translations = {
     en: "View Certificate",
     om: "Ragaa Laali",
     am: "የምስክር ወረቀት ይመልከቱ",
+  },
+
+  // Achievements
+  achieveTitle: {
+    en: "Achievements",
+    om: "Galma Ga'iinsa",
+    am: "ስኬቶች",
+  },
+  achieveSubtitle: {
+    en: "Notable milestones and accomplishments in my journey",
+    om: "Sadarkaa fi galma ga'iinsa beekamoo deemsa koo keessatti",
+    am: "በጉዞዬ ውስጥ ታዋቂ ምዕራፎች እና ስኬቶች",
   },
 
   // Journey

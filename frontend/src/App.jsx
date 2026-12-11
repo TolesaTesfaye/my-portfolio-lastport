@@ -13,6 +13,7 @@ import TermsOfService from "./components/TermsOfService";
 import CookiePolicy from "./components/CookiePolicy";
 import Disclaimer from "./components/Disclaimer";
 import Certificates from "./components/Certificates";
+import Achievements from "./components/Achievements";
 import Journey from "./components/Journey";
 import AdminDashboard from "./components/admin/AdminDashboard";
 
@@ -118,6 +119,7 @@ function App() {
             <Skills darkMode={darkMode} />
             <Projects darkMode={darkMode} />
             <Certificates darkMode={darkMode} />
+            <Achievements darkMode={darkMode} />
             <Journey darkMode={darkMode} />
             <Contact darkMode={darkMode} />
           </>
